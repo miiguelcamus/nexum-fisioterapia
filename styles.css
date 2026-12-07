@@ -341,3 +341,17 @@ body:not([data-p=index]) .vid{background:color-mix(in oklab,var(--oscuro) 85%,tr
   .rm,.mk{height:auto}.rm-pin,.mk-pin{position:relative;height:100vh}
   .es{height:auto}.es-pin{position:relative;height:auto;padding:80px 0}
 }
+
+/* tratamientos sin fotos: marca en la cabecera y técnicas explicadas */
+.pc-marca{background:var(--papel);display:grid;place-items:center;padding:28px;border:1px solid var(--linea)}
+.pc-marca img{object-fit:contain}
+@media (max-width:760px){.pc-marca{display:none}}
+.tec{padding:clamp(56px,8vw,110px) 0}
+.tec-g{display:grid;grid-template-columns:.8fr 2fr;gap:48px}
+.tec-cab h2{margin:0 0 12px}.tec-cab p{color:var(--suave);max-width:34ch}
+.tec-l{list-style:none;margin:0;padding:0}
+.tec-l li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:baseline;padding:26px 0;border-top:1px solid var(--linea)}
+.tec-l li:last-child{border-bottom:1px solid var(--linea)}
+.tec-l b{font:var(--dw) clamp(1.7rem,3.4vw,2.7rem)/1.05 var(--fd);color:var(--oscuro)}
+.tec-l span{color:var(--suave);max-width:46ch}
+@media (max-width:760px){.tec-g{grid-template-columns:1fr;gap:20px}.tec-l li{grid-template-columns:1fr;gap:6px;padding:20px 0}}
