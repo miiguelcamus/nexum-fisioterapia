@@ -66,17 +66,21 @@
   // PORTADA marco: el nombre partido y la foto que se abre a pantalla completa
   var mk = $('[data-mk]');
   if (mk) {
-    var mf = $('.mk-f', mk), ms = $$('.mk-t span', mk), mc = $('.mk-c', mk), mv = $('.mk-v', mk);
-    if (reduce) { mc.style.setProperty('--co', 1); mc.style.setProperty('--cy', '0px'); mc.style.setProperty('--pe', 'auto'); mv.style.setProperty('--vo', 1); mf.style.clipPath = 'none'; }
+    // Solo transform y opacity: la foto se escala en vez de recortarse en cada fotograma (va fluido en móvil)
+    var mf = $('.mk-f', mk), mi = $('img', mf), ms = $$('.mk-t span', mk), mc = $('.mk-c', mk), mv = $('.mk-v', mk), ult = -1;
+    if (reduce) { mc.style.opacity = 1; mc.style.transform = 'none'; mc.style.pointerEvents = 'auto'; mv.style.opacity = 1; mf.classList.add('lleno'); }
     else tareas.push(function () {
-      var p = prog(mk), k = 1 - Math.pow(1 - cl(p / .62, 0, 1), 2), mov = innerWidth < 760;
-      var ci = (mov ? 30 : 31) * (1 - k), cx = (mov ? 8 : 27) * (1 - k);
-      mf.style.setProperty('--ci', ci.toFixed(2) + 'vh'); mf.style.setProperty('--cx', cx.toFixed(2) + 'vw'); mf.style.setProperty('--cr', (26 * (1 - k)).toFixed(1) + 'px');
-      mf.style.setProperty('--fs', (1.12 - .12 * k).toFixed(3));
-      ms[0].style.setProperty('--sx', (-k * 30) + 'vw'); ms[1].style.setProperty('--sx', (k * 30) + 'vw');
-      ms.forEach(function (s) { s.style.setProperty('--so', (1 - k).toFixed(2)); });
+      var r0 = mk.getBoundingClientRect(); if (r0.bottom < 0) return;
+      var p = prog(mk); if (Math.abs(p - ult) < .0005) return; ult = p;
+      var k = 1 - Math.pow(1 - cl(p / .62, 0, 1), 2), mov = innerWidth < 760;
+      var sx = 1 - (mov ? .16 : .54) * (1 - k), sy = 1 - (mov ? .6 : .62) * (1 - k), fs = 1.12 - .12 * k;
+      mf.style.transform = 'scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      mi.style.transform = 'scale(' + (fs / sx).toFixed(4) + ',' + (fs / sy).toFixed(4) + ')';
+      mf.classList.toggle('lleno', k > .995);
+      ms[0].style.transform = 'translate3d(' + (-k * 30).toFixed(2) + 'vw,0,0)'; ms[1].style.transform = 'translate3d(' + (k * 30).toFixed(2) + 'vw,0,0)';
+      ms[0].style.opacity = ms[1].style.opacity = (1 - k).toFixed(3);
       var q = cl((p - .55) / .3, 0, 1);
-      mv.style.setProperty('--vo', q.toFixed(2)); mc.style.setProperty('--co', q.toFixed(2)); mc.style.setProperty('--cy', (30 * (1 - q)).toFixed(1) + 'px'); mc.style.setProperty('--pe', q > .5 ? 'auto' : 'none');
+      mv.style.opacity = q.toFixed(3); mc.style.opacity = q.toFixed(3); mc.style.transform = 'translate3d(0,' + (30 * (1 - q)).toFixed(1) + 'px,0)'; mc.style.pointerEvents = q > .5 ? 'auto' : 'none';
     });
   }
 
@@ -89,11 +93,10 @@
       var p = prog(es) * (n - .35), act = 0;
       fs.forEach(function (f, k) {
         var t = k === 0 ? 1 : eio(cl(p - k + .5, 0, 1)); if (t > .5) act = k;
-        f.style.setProperty('--fy', ((1 - t) * 100).toFixed(2) + '%');
-        f.style.setProperty('--fs', (1.14 - .1 * Math.min(1, cl(p - k + .5, 0, 2))).toFixed(3));
+        if (k > 0) f.style.transform = 'translate3d(0,' + ((1 - t) * 100).toFixed(2) + '%,0)';
+        if (f.firstElementChild) f.firstElementChild.style.transform = 'scale(' + (1.14 - .1 * Math.min(1, cl(p - k + .5, 0, 2))).toFixed(3) + ')';
       });
-      li.forEach(function (l, k) { l.classList.toggle('on', k === act); });
-      if (num) num.textContent = act + 1;
+      if (act !== es._act) { es._act = act; li.forEach(function (l, k) { l.classList.toggle('on', k === act); }); if (num) num.textContent = act + 1; }
     });
   });
 
