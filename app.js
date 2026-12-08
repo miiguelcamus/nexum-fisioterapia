@@ -105,6 +105,23 @@
     tareas.push(function () { var r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0) return; el.style.transform = 'translate3d(0,' + (-r.top * .15).toFixed(1) + 'px,0)'; });
   });
 
+  // Tarjetas de la cabecera: se abren en abanico al cargar y se inclinan con el ratón
+  var tj = $('[data-tj]');
+  if (tj) {
+    if (reduce) tj.classList.add('listo');
+    else {
+      setTimeout(function () { tj.classList.add('listo'); }, 250);
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        var zona = tj.closest('section') || tj, raf = 0, mx = 0, my = 0;
+        zona.addEventListener('pointermove', function (e) {
+          var r = tj.getBoundingClientRect(); mx = cl((e.clientX - r.left) / r.width - .5, -.8, .8); my = cl((e.clientY - r.top) / r.height - .5, -.8, .8);
+          if (!raf) raf = requestAnimationFrame(function () { raf = 0; tj.style.transform = 'perspective(1100px) rotateY(' + (mx * 8).toFixed(2) + 'deg) rotateX(' + (-my * 8).toFixed(2) + 'deg)'; });
+        });
+        zona.addEventListener('pointerleave', function () { tj.style.transform = ''; });
+      }
+    }
+  }
+
   var pend = false;
   function tick() { pend = false; tareas.forEach(function (f) { f(); }); }
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(tick); } }

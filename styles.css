@@ -364,3 +364,23 @@ body:not([data-p=index]) .vid{background:color-mix(in oklab,var(--oscuro) 85%,tr
   .es-num{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.55)}
   .cab,.marca.logo{transition:none}
 }
+
+/* cabecera de tratamientos: tarjetas de la marca escalonadas, cada una enseña su franja de arriba */
+.tj{position:relative;justify-self:end;width:min(380px,100%);aspect-ratio:1/1.18;transition:transform .6s var(--ease)}
+.tj-c{position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1.58;margin:calc(88% / -1.58 / 2) 0 0 -44%;border-radius:14px;padding:18px 22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 28px 50px -30px rgba(30,22,12,.55),0 2px 6px -2px rgba(30,22,12,.2);
+  transition:transform 1.1s var(--ease);will-change:transform;transform:translate3d(0,0,0) rotate(-2deg)}
+.tj-1{z-index:3;background:linear-gradient(160deg,#fff,var(--papel) 60%);border:1px solid var(--linea);display:flex;flex-direction:column;justify-content:space-between}
+.tj-1 img{width:62%;height:auto;margin:-9% 0 -11% -4%}
+.tj-pie{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0;font-size:.78rem;line-height:1.35;color:var(--suave)}
+.tj-pie a{color:var(--oscuro);font-weight:600;text-decoration:none;white-space:nowrap}
+.tj-2{z-index:2;background:linear-gradient(150deg,var(--acento),color-mix(in oklab,var(--acento) 78%,var(--oscuro)));color:var(--oscuro2)}
+.tj-2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 22px}
+.tj-2 li{font:var(--dw) 1.12rem/1.25 var(--fd)}
+.tj-3{z-index:1;background:radial-gradient(120% 90% at 100% 0%,color-mix(in oklab,var(--acento) 26%,var(--oscuro)),var(--oscuro2));color:var(--claro)}
+.tj-3 p{margin:0;font:var(--dw) 1.3rem/1.15 var(--fd)}
+.tj.listo .tj-1{transform:translate3d(0,25%,0) rotate(-3deg)}
+.tj.listo .tj-2{transform:translate3d(4%,-14%,0) rotate(2.5deg);transition-delay:.1s}
+.tj.listo .tj-3{transform:translate3d(-5%,-52%,0) rotate(-5deg);transition-delay:.2s}
+@media (max-width:760px){.tj{justify-self:center;width:min(330px,92%);margin:8px auto -20px;aspect-ratio:1/1.08}.tj-2 li{font-size:1rem}.tj-3 p{font-size:1.15rem}}
+@media (prefers-reduced-motion:reduce){.tj-c{transition:none}}
